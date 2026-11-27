@@ -19,11 +19,10 @@ Instagram DM-inspired real-time messaging app built with React, Vite, Tailwind C
 
 Prerequisite: [Node.js](https://nodejs.org/) (LTS recommended).
 
-1. Create `backend/.env` by copying `backend/.env.example` and fill in your MongoDB, JWT, and Cloudinary values. The real `.env` is deliberately excluded from Git.
+1. Create `backend/.env` by copying `backend/.env.example` and fill in your MongoDB, JWT, and Cloudinary values.
 2. In one terminal, run `cd backend`, `npm install`, then `npm run dev`.
 3. In another terminal, run `cd frontend`, `npm install`, then `npm run dev`.
 4. Open the Vite address shown in the terminal (normally `http://localhost:5173`). The API defaults to `http://localhost:5001`.
 
-## Moving to another computer
-
-Clone the repository, install Node.js, run `npm install` in `backend` and `frontend`, then securely recreate `backend/.env`. Do not commit or push `backend/.env`.
+### to do
+- Create live deployment 
