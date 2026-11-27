@@ -14,15 +14,20 @@ const userSchema = new mongoose.Schema(
         password: {
             type: String,
             required: true,
-            minlength: 6, 
+            minlength: 6,
         },
         profilePicture: {
             type: String,
             default: "",
         },
+        bio: {
+            type: String,
+            default: "",
+            maxlength: 160,
+        },
     },
-    {timestamps: true}
-    );
+    { timestamps: true }
+);
 
 const User = mongoose.model("User", userSchema);
 

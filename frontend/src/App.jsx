@@ -7,41 +7,42 @@ import ProfilePage from "./pages/ProfilePage";
 
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuthStore } from "./store/useAuthStore";
+import { useThemeStore } from "./store/useThemeStore";
 import { useEffect } from "react";
 import { Loader } from "lucide-react";
 import { Toaster } from "react-hot-toast";
 
 const App = () => {
-	const { authUser, checkAuth, isCheckingAuth } = useAuthStore();
-	useEffect(() => {
-		checkAuth();
-	}, [checkAuth]);
+    const { authUser, checkAuth, isCheckingAuth } = useAuthStore();
+    const { theme } = useThemeStore();
 
-	console.log({ authUser });
-	if (isCheckingAuth && !authUser)
-		return (
-			<div className="flex justify-center items-center h-screen">
-				<Loader className="size-10 animate-spin" />
-			</div>
-		);
+    useEffect(() => {
+        checkAuth();
+    }, [checkAuth]);
 
-	return (
-		<div>
-			<Navbar />
+    if (isCheckingAuth && !authUser) {
+        return (
+            <div data-theme={theme} className="flex justify-center items-center h-screen bg-base-100">
+                <Loader className="size-10 animate-spin text-primary" />
+            </div>
+        );
+    }
 
-			<Routes>
-				{" "}
-				hello
-				<Route path="/" element={authUser ? <HomePage /> : <Navigate to="/login" />} />
-				<Route path="/signup" element={!authUser ? <SignUpPage /> : <Navigate to="/" />} />
-				<Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to="/" />} />
-				<Route path="/settings" element={<SettingsPage />} />
-				<Route path="/profile" element={authUser ? <ProfilePage /> : <Navigate to="/login" />} />
-			</Routes>
+    return (
+        <div data-theme={theme} className="min-h-screen bg-base-100 text-base-content">
+            <Navbar />
 
-			<Toaster />
-		</div>
-	);
+            <Routes>
+                <Route path="/" element={authUser ? <HomePage /> : <Navigate to="/login" />} />
+                <Route path="/signup" element={!authUser ? <SignUpPage /> : <Navigate to="/" />} />
+                <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to="/" />} />
+                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="/profile" element={authUser ? <ProfilePage /> : <Navigate to="/login" />} />
+            </Routes>
+
+            <Toaster position="top-center" />
+        </div>
+    );
 };
 
 export default App;
