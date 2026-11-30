@@ -2,15 +2,21 @@ import { Server } from "socket.io";
 import http from "http";
 import express from "express";
 import dotenv from "dotenv";
+import path from "path";
+import { fileURLToPath } from "url";
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 
 const app = express();
 const server = http.createServer(app);
+const isProd = process.env.NODE_ENV === "production";
 
 const io = new Server(server, {
     cors: {
-        origin: [process.env.CLIENT_URL || "http://localhost:5173"],
+        origin: process.env.CLIENT_URL || (isProd ? true : "http://localhost:5173"),
         credentials: true,
     },
 });

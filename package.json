@@ -1,0 +1,25 @@
+{
+  "name": "chatapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instagram DM-inspired real-time messaging app built with React, Vite, Tailwind CSS, DaisyUI, Zustand, Express, MongoDB, Socket.IO, and Cloudinary.",
+  "main": "backend/src/index.js",
+  "scripts": {
+    "build": "npm install --prefix backend && npm install --prefix frontend --include=dev && npm run build --prefix frontend",
+    "start": "npm run start --prefix backend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "lint": "npm run lint --prefix frontend"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FarhanPanchbhaya/ChatApp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/FarhanPanchbhaya/ChatApp/issues"
+  },
+  "homepage": "https://github.com/FarhanPanchbhaya/ChatApp#readme"
+}
