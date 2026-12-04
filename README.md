@@ -2,6 +2,10 @@
 
 Instagram DM-inspired real-time messaging app built with React, Vite, Tailwind CSS, DaisyUI, Zustand, Express, MongoDB, Socket.IO, and Cloudinary.
 
+## Live Deployment
+
+The live deployment can be found here: [Chatify Live App](https://chatify-bj0a.onrender.com/) *(hosted on Render's free tier — the first load may take ~30–50 seconds to wake up after inactivity).*
+
 ## Features
 
 - **Authentication**: Sign up, login, logout, and persistent JWT HTTP-only cookies.
